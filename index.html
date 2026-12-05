@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sito in costruzione</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: #eeeeee;
+      color: #000000;
+      font-family: "Roboto Mono", ui-monospace, "Courier New", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .bar {
+      display: inline-flex;
+      gap: 3px;
+      margin-top: 14px;
+    }
+
+    .bar span {
+      width: 8px;
+      height: 8px;
+      background: #000;
+      opacity: 0.12;
+      animation: load 1.2s steps(1, end) infinite;
+    }
+
+    .bar span:nth-child(2) { animation-delay: 0.15s; }
+    .bar span:nth-child(3) { animation-delay: 0.30s; }
+    .bar span:nth-child(4) { animation-delay: 0.45s; }
+    .bar span:nth-child(5) { animation-delay: 0.60s; }
+    .bar span:nth-child(6) { animation-delay: 0.75s; }
+
+    @keyframes load {
+      0%   { opacity: 1; }
+      12%  { opacity: 1; }
+      13%  { opacity: 0.12; }
+      100% { opacity: 0.12; }
+    }
+
+    .dots::after {
+      content: "";
+      animation: dots 1.8s steps(1, end) infinite;
+    }
+
+    @keyframes dots {
+      0%   { content: ""; }
+      25%  { content: "."; }
+      50%  { content: ".."; }
+      75%  { content: "..."; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar span { animation: none; opacity: 1; }
+      .dots::after { animation: none; content: "..."; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p>SITE UNDER MAINTENANCE<span class="dots"></span></p>
+    <div class="bar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <img src="img/logo_footer.svg" width="22%">
+  </main>
+</body>
+</html>
