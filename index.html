@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="img/logo_footer.svg">
 
   <style>
     * {
@@ -84,21 +85,37 @@
       .bar span { animation: none; opacity: 1; }
       .dots::after { animation: none; content: "..."; }
     }
+
+    .rotating-image {
+    animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+     }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .rotating-image:hover {
+    animation-play-state: paused;
+    }
   </style>
 </head>
 <body>
   <main>
-    <p>SITE UNDER MAINTENANCE, COME BACK SOON</p>
+
+    <img src="img/logo_footer.svg" width="15%" class="rotating-image" alt="Rotating image">
+
+    <br><br><br>
+
+    <p>MAINTENANCE BREAK, BE BACK SOON.</p>
+
+    <br><br><br>
+
+    <p>© 2026 ehteuan</p>
     
-    <br><br><span class="dots"></span>
-    
-    <div class="bar" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    
-    <br><br><br><br><br><br><br><br><br>
-    
-    <img src="img/logo_footer.svg" width="15%">
   </main>
 </body>
 </html>
