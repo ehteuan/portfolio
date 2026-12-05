@@ -27,7 +27,7 @@
       color: #000000;
       font-family: "Roboto Mono", ui-monospace, "Courier New", monospace;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.6;
       display: flex;
       align-items: center;
@@ -50,41 +50,7 @@
       animation: load 1.2s steps(1, end) infinite;
     }
 
-    .bar span:nth-child(2) { animation-delay: 0.15s; }
-    .bar span:nth-child(3) { animation-delay: 0.30s; }
-    .bar span:nth-child(4) { animation-delay: 0.45s; }
-    .bar span:nth-child(5) { animation-delay: 0.60s; }
-    .bar span:nth-child(6) { animation-delay: 0.75s; }
-
-    @keyframes load {
-      0%   { opacity: 1; }
-      12%  { opacity: 1; }
-      13%  { opacity: 0.12; }
-      100% { opacity: 0.12; }
-    }
-
-    .dots {
-      display: inline-block;
-      width: 3ch;
-      text-align: left;
-    }
-
-    .dots::after {
-      content: "";
-      animation: dots 1.8s steps(1, end) infinite;
-    }
-
-    @keyframes dots {
-      0%   { content: ""; }
-      25%  { content: "."; }
-      50%  { content: ".."; }
-      75%  { content: "..."; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bar span { animation: none; opacity: 1; }
-      .dots::after { animation: none; content: "..."; }
-    }
+    
 
     .rotating-image {
     animation: rotate 10s linear infinite;
@@ -106,7 +72,7 @@
 <body>
   <main>
 
-    <img src="img/logo_footer.svg" width="15%" class="rotating-image" alt="Rotating image">
+    <img src="img/logo_footer.svg" width="17%" class="rotating-image" alt="Rotating image">
 
     <br><br><br>
 
