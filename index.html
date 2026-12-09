@@ -494,15 +494,37 @@ document.querySelectorAll('.gallery').forEach(g => {
   update();
 });
 
-// Ogni gallery riparte dalla prima foto
+/// Ogni gallery riparte dalla prima foto
 function resetGalleries(){
   document.querySelectorAll('.gallery-track').forEach(t => {
-    t.scrollTo({ left: 0, behavior: 'instant' });
+    t.style.scrollBehavior = 'auto';
+    t.style.scrollSnapType = 'none';
+    t.scrollLeft = 0;
+    requestAnimationFrame(() => {
+      t.style.scrollSnapType = '';
+      t.style.scrollBehavior = '';
+    });
   });
 }
+
 resetGalleries();
-window.addEventListener('load', resetGalleries);   // dopo il caricamento delle immagini
+[100, 300, 800, 1500].forEach(ms => setTimeout(resetGalleries, ms));
+window.addEventListener('load', resetGalleries);
 window.addEventListener('pageshow', resetGalleries);
+
+// e anche ogni volta che si carica una foto, solo finché non tocchi la gallery
+document.querySelectorAll('.gallery-track').forEach(t => {
+  let touched = false;
+  ['touchstart','wheel','pointerdown'].forEach(ev =>
+    t.addEventListener(ev, () => { touched = true; }, { once:true, passive:true }));
+  t.querySelectorAll('img').forEach(img =>
+    img.addEventListener('load', () => {
+      if (touched) return;
+      t.style.scrollSnapType = 'none';
+      t.scrollLeft = 0;
+      requestAnimationFrame(() => { t.style.scrollSnapType = ''; });
+    }));
+});
 
 // Tema negativo
 const root = document.documentElement;
