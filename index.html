@@ -1,87 +1,550 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ehteuan | maintenance</title>
-  <meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ehteuan | portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="img/logo_footer.svg">
+<style>
+  :root{
+    --bg:#eeeeee;
+    --ink:#000000;      /* titoli */
+    --text:#777777;     /* testo */
+    --line:#d2d2d2;
+    --ph:#eeeeee;       /* riquadri immagine */
+    --accent:#000000;
+    --font:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  :root[data-theme="dark"]{
+    --bg:#000000;
+    --ink:#ffffff;
+    --text:#888888;
+    --line:#2a2a2a;
+    --ph:#000000;
+    --accent:#ffffff;
+  }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="img/logo_footer.svg">
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;font-size:11px;line-height:1.2}
+  a{color:inherit}
+  h1,h2{font-size:12px;font-weight:400;color:var(--ink)}
+  :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  /* LAYOUT: 3 colonne */
+  .layout{
+    display:grid;
+    grid-template-columns:280px 200px 1fr;
+    height:100vh;
+  }
+  .col-info,.col-index{
+    padding: 24px;px 24px;
+    overflow-y:auto;
+    border-right:1px /*solid var(--line)*/;
+  }
+  .col-info{
+    display:flex;
+    flex-direction:column;
+  }
 
-    html, body {
-      height: 100%;
-    }
+  .col-works{
+    overflow-y:auto;
+    scroll-behavior:smooth;
+    padding:0 0 40px 24px;
+  }
 
-    body {
-      background: #eeeeee;
-      color: #000000;
-      font-family: "Roboto Mono", ui-monospace, "Courier New", monospace;
-      font-weight: 700;
-      font-size: 11px;
-      line-height: 1.6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
+  .footer{
+    margin-top:auto;
+    padding-top:48px;
+    color: #777777;
+  }
+  .footer p{margin-bottom:4px}
+  .footer a{color:var(--ink);   /* nero nel tema chiaro, bianco nel tema scuro */}
+  .footer a:hover{color:var(--ink);}
 
-    .bar {
-      display: inline-flex;
-      gap: 3px;
-      margin-top: 14px;
-    }
+  .theme-toggle{
+    background:none;
+    border:none;
+    padding:0;
+    margin-top:16px;
+    cursor:pointer;
+    display:block;
+  }
+  .theme-toggle img{
+    height:auto;
+    display:block;
+  }
 
-    .bar span {
-      width: 8px;
-      height: 8px;
-      background: #000;
-      opacity: 0.12;
-      animation: load 1.2s steps(1, end) infinite;
-    }
+  /* se l'icona è nera, nel tema scuro diventa bianca */
+  :root[data-theme="dark"] .theme-toggle img{filter:invert(1)}
 
-    
 
-    .rotating-image {
-    animation: rotate 10s linear infinite;
-    }
+  /* COLONNA 1 */
 
-    @keyframes rotate {
-      from {
-        transform: rotate(0deg);
-     }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-    .rotating-image:hover {
-    animation-play-state: paused;
-    }
-  </style>
+  .col-info h1{margin-bottom: 8px;}
+  .col-info h2{margin:22px 0 8px}
+  .col-info p{margin-bottom:10px}
+  .contacts li,.news li{list-style:none;margin-bottom:6px}
+  .contacts a{text-decoration:underline;text-underline-offset:3px}
+  .contacts a:hover{color:var(--ink)}
+  .news time{display:block;color:var(--ink)}
+  #orologio {font-weight: 300;color: rgb(255, 0, 0);font-size: 12px;}
+
+
+
+  /* COLONNA 2 */
+
+  .col-index nav{position:sticky;top:0}
+  .col-index ul{list-style:none}
+  .col-index a{display:block;padding:6px 0 6px 12px;text-decoration:none;color:var(--text);border-left:1px solid transparent;transition:color .15s,border-color .15s;}
+  .col-index a:hover,.col-index a.active{color:var(--ink)}
+  .col-index a.active{border-left-color:var(--ink)}
+  .col-index ul{margin-top:-6px}
+
+
+  /* COLONNA 3 */
+
+  .work{
+    padding:0 0 48px;
+    border-bottom:1px /*solid var(--line);min-height:70vh*/
+  }
+  .work-head{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:var(--bg);   /* copre le foto che scorrono sotto */
+    padding:24px 0 14px;
+  }
+  .work-head p:last-child{
+    margin-bottom:0;
+  }
+  .work:last-child{
+    border-bottom:none
+  }
+  
+  .work h2{
+    margin-bottom:4px;
+  }
+  .work .meta{
+    margin-bottom:24px;
+  }
+  .work .cover{
+    aspect-ratio:16/10;width:100%;
+    background:var(--ph);
+    display:grid;place-items:center;
+    margin-bottom:20px;overflow:hidden;
+  }
+  .work .cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block
+  }
+  .work p{
+    max-width:70ch;
+    margin-bottom:12px
+  }
+  .gallery{
+    margin-top: 0px;
+    margin-bottom:12px
+  }
+
+  .gallery-track{
+    position:relative;
+    display:flex;
+    gap:3px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+  }
+  .gallery-track::-webkit-scrollbar{display:none}
+
+  .gallery-track img{
+   flex:0 0 auto;
+   height:660px;          /* altezza comune a tutte le immagini */
+   width:auto;
+   background:var(--ph);
+   scroll-snap-align:start;
+   display:block;
+   cursor: zoom-in;
+  }
+  .gallery-controls{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-top:8px;
+    color:var(--ink);
+  }
+  .gallery-controls button{
+    font:inherit;
+    color:inherit;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:4px 0;
+  }
+  .gallery-controls button:hover{
+    text-decoration:underline;
+    text-underline-offset:3px
+  }
+  .gallery-count{color:var(--text)}
+
+  /* LIGHTBOX */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:5vh 5vw;
+    background:color-mix(in srgb, var(--bg) 40%, transparent);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .2s, visibility .2s;
+    cursor:zoom-out;
+  }
+
+  .lightbox.open{
+    opacity:1;
+    visibility:visible;
+  }
+  .lightbox img{
+    max-width:100%;
+    max-height:100%;
+    width:auto;
+    height:auto;
+    display:block;
+    cursor:default;
+  }
+
+
+  /* MOBILE */
+  @media (max-width:900px){
+    .layout{display:block;height:auto}
+    .col-index nav{position:static}
+    .col-works{overflow:visible;padding:0 0px 60px; margin-top: 12px;}
+    .gallery-track img{height: 550px}
+    .gallery-controls{padding:0 24px;   /* Prec / contatore / Succ restano allineati ai testi */}
+    .work-head{padding: 20px 16px; position: unset;}
+    .col-info, .col-index {padding: 16px;}
+    .footer{padding-top: 30px; padding-bottom: 30px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html,.col-works{scroll-behavior:auto}
+  }
+  
+</style>
+
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+
 </head>
 <body>
-  <main>
+<div class="layout">
 
-    <img src="img/logo_footer.svg" width="17%" class="rotating-image" alt="Rotating image">
 
-    <br><br><br>
 
-    <p>MAINTENANCE BREAK, BE BACK SOON.</p>
 
-    <br><br><br>
 
-    <p>© 2026 ehteuan</p>
-    
+  <!-- COLONNA 1 CONTACTS: --------------------------------------------------------------------------------------------------------------------------------->
+
+  <aside class="col-info">
+    <h1>STEFANO FOSCHINI VOLONTIERI</h1>
+    <p>GRAPHIC DESIGNER <br> PHOTOGRAPHER <br> DIGITECH</p>
+
+    <p> is a portfolio archive, developing and all creations made by me, Stefano. 
+      The displaying is an incubator of graphics, editorials and photos. 
+      I believe in using transparency and co-creation to achieve a more sustainable landscape. Milan, Italy</p>
+
+    <h2>CONTACTS</h2>
+    <ul class="contacts">
+      <li><a href="mailto:ehteuan@gmail.com">ehteuan@gmail.com</a></li>
+      <li><a href="https://instagram.com/ehteuan" target="_blank" rel="noopener">@ehteuan</a></li>
+    </ul>
+
+    <!-- <h2>NEWS</h2>
+    <ul class="news">
+      <li><time datetime="2026-11-20">20 novembre 2026</time>Mostra collettiva a Milano.</li>
+      <li><time datetime="2026-10-05">5 ottobre 2026</time>Nuovo progetto online.</li>
+      <li><time datetime="2026-09-12">12 settembre 2026</time>Intervista su una rivista di settore.</li>
+    </ul> -->
+
+    <footer class="footer">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">
+        <img src="img/logo_footer.svg" width="20%">
+      </button>
+      <br>
+      <div id="orologio">--:--:--</div>
+      <br>
+        © 2026 ehteuan<br>
+        all rights
+        reserved, <br>
+        this media is
+        under exclusive right 
+        to its creator.
+    </footer>
+
+  </aside>
+
+
+
+
+
+  <!-- COLONNA 2: INDEX --------------------------------------------------------------------------------------------------------------------------------->
+
+  <div class="col-index">
+    <nav aria-label="Indice progetti">
+      <ul id="index">
+        <h1>INDEX</h1><br>
+        <li><a href="#progetto-1">P001 - SUNNEI</a></li>
+        <li><a href="#progetto-2">P002</a></li>
+        <li><a href="#progetto-3">P003</a></li>
+        <li><a href="#progetto-4">P004 - EXUVIA</a></li>
+        <li><a href="#progetto-5">P005</a></li>
+      </ul>
+    </nav>
+  </div>
+
+
+
+
+
+  <!-- COLONNA 3: WORKS --------------------------------------------------------------------------------------------------------------------------------->
+
+  <main class="col-works" id="works">
+
+    <section class="work" id="progetto-1">
+      <div class="work-head">
+        <h2>P001 - SUPERSTRETCH CONTENT</h2>
+        <p class="meta">2024 - SUNNEI, PHOTOGRAPHER and DIGITECH</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/SUPERSTRETCH/SS_01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SUPERSTRETCH/SS_02.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SUPERSTRETCH/SS_03.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SUPERSTRETCH/SS_04.jpg" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <span class="gallery-count">1 / 4</span>
+         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-2">
+      <div class="work-head">
+        <h2>P002 - LINEUP SS24 SHOW</h2>
+        <p class="meta">2023 - SUNNEI, PHOTOGRAPHER and DIGITECH</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/SS24_LINEUP/LOOK_14.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_LINEUP/LOOK_30.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_LINEUP/LOOK_13.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_LINEUP/LOOK_16.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_LINEUP/LOOK_24.jpg" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <span class="gallery-count">1 / 5</span>
+         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-3">
+      <div class="work-head">
+        <h2>P003 - STILL LIFE FOR SS24</h2>
+        <p class="meta">2023, SUNNEI, DIGITECH</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/SS24_STILL/01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_STILL/02.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_STILL/03.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_STILL/04.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/SS24_STILL/05.jpg" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <span class="gallery-count">1 / 4</span>
+         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-4">
+      <div class="work-head">
+        <h2>P004 - EXUVIA</h2>
+        <p class="meta">2019, PERSONAL RESEARCH - ILLUSTRATION</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/EXUVIA/00.png" alt="Descrizione" loading="lazy">
+         <img src="img/EXUVIA/01.png" alt="Descrizione" loading="lazy">
+         <img src="img/EXUVIA/02.png" alt="Descrizione" loading="lazy">
+         <img src="img/EXUVIA/03.png" alt="Descrizione" loading="lazy">
+         <img src="img/EXUVIA/04.png" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <span class="gallery-count">1 / 4</span>
+         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-5">
+      <div class="work-head">
+        <h2>P005 - LAMENTELE</h2>
+        <p class="meta">2023, PERSONAL GAME - ILLUSTRATION</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/LAMENTELE/01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/LAMENTELE/02.jpg" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <span class="gallery-count">1 / 2</span>
+         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+        </div>
+      </div>
+    </section>
+
   </main>
+</div>
+
+
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img src="" alt="">
+</div>
+
+<!-- SCRIPT --------------------------------------------------------------------------------------------------------------------------------->
+
+<script>
+  // Evidenzia nell'indice la sezione visibile mentre scrolli
+  const works = document.getElementById('works');
+  const links = [...document.querySelectorAll('#index a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+
+  function setActive(id){
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { root: window.innerWidth > 900 ? works : null, rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => io.observe(s));
+  setActive(sections[0].id);
+
+// Click sull'indice: scrolla solo la colonna 3 (desktop)
+  links.forEach((a, i) => a.addEventListener('click', e => {
+    if (window.innerWidth > 900){
+      e.preventDefault();
+      works.scrollTo({ top: sections[i].offsetTop, behavior: 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    }
+  }));
+
+  // Gallery a scorrimento orizzontale
+document.querySelectorAll('.gallery').forEach(g => {
+  const track = g.querySelector('.gallery-track');
+  const count = g.querySelector('.gallery-count');
+  const imgs = [...track.children];
+  const n = imgs.length;
+
+  const index = () => {
+    let best = 0, min = Infinity;
+    imgs.forEach((img, i) => {
+      const d = Math.abs(img.offsetLeft - track.scrollLeft);
+      if (d < min){ min = d; best = i; }
+    });
+    return best;
+  };
+  const goTo = i => track.scrollTo({ left: imgs[i].offsetLeft, behavior: 'smooth' });
+  const update = () => { count.textContent = (index() + 1) + ' / ' + n; };
+
+  g.querySelector('.next').addEventListener('click', () => {
+    const i = index() + 1;
+    goTo(i >= n ? 0 : i);
+  });
+  g.querySelector('.prev').addEventListener('click', () => {
+    const i = index() - 1;
+    goTo(i < 0 ? n - 1 : i);
+  });
+
+  track.addEventListener('scroll', update, { passive: true });
+  update();
+});
+
+// Tema negativo
+const root = document.documentElement;
+
+try{
+  if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme','dark');
+}catch(e){}
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const dark = root.getAttribute('data-theme') === 'dark';
+  if (dark) root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme','dark');
+  try{ localStorage.setItem('theme', dark ? 'light' : 'dark'); }catch(e){}
+});
+
+
+// Orologio
+function aggiornaOrologio() {
+      const ora = new Date().toLocaleTimeString('it-IT', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('orologio').textContent = ora;
+    }
+
+    aggiornaOrologio();
+    setInterval(aggiornaOrologio, 1000);
+
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+document.querySelectorAll('.gallery-track img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  });
+});
+
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+}
+
+// clic fuori dalla foto: chiude (il clic sulla foto non fa nulla)
+lightbox.addEventListener('click', e => {
+  if (e.target !== lightboxImg) closeLightbox();
+});
+
+// il tasto Esc chiude
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+</script>
 </body>
 </html>
