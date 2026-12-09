@@ -494,6 +494,16 @@ document.querySelectorAll('.gallery').forEach(g => {
   update();
 });
 
+// Ogni gallery riparte dalla prima foto
+function resetGalleries(){
+  document.querySelectorAll('.gallery-track').forEach(t => {
+    t.scrollTo({ left: 0, behavior: 'instant' });
+  });
+}
+resetGalleries();
+window.addEventListener('load', resetGalleries);   // dopo il caricamento delle immagini
+window.addEventListener('pageshow', resetGalleries);
+
 // Tema negativo
 const root = document.documentElement;
 
