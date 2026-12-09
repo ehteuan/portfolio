@@ -551,6 +551,19 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
 });
 
+// Al ricaricamento riparte il sito sempre dall'inizio
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// Toglie l'eventuale #progetto-X dall'indirizzo web
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+
+function goTop(){
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  works.scrollTop = 0;                         // colonna 3 su desktop
+}
+goTop();
+window.addEventListener('pageshow', goTop);    // vale anche per il tasto Indietro
+
 </script>
 </body>
 </html>
