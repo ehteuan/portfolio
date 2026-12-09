@@ -31,7 +31,7 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;font-size:11px;line-height:1.2}
   a{color:inherit}
-  h1,h2{font-size:12px;font-weight:400;color:var(--ink)}
+  h1,h2{font-size:12px;font-weight:400;color:var(--ink);}
   :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
   /* LAYOUT: 3 colonne */
@@ -126,7 +126,7 @@
   }
   
   .work h2{
-    margin-bottom:4px;
+    margin-bottom:12px;
   }
   .work .meta{
     margin-bottom:24px;
@@ -229,15 +229,21 @@
   @media (max-width:900px){
     .layout{display:block;height:auto}
     .col-index nav{position:static}
+    .col-index a.active{color:var(--text);border-left-color:transparent;}
     .col-works{overflow:visible;padding:0 0px 60px; margin-top: 12px;}
     .gallery-track img{height: 550px}
     .gallery-controls{padding:0 24px;   /* Prec / contatore / Succ restano allineati ai testi */}
-    .work-head{padding: 20px 16px; position: unset;}
+    .work-head{padding: 16px 16px; position: unset;}
     .col-info, .col-index {padding: 16px;}
     .footer{padding-top: 30px; padding-bottom: 30px;}
   }
   @media (prefers-reduced-motion:reduce){
     html,.col-works{scroll-behavior:auto}
+
+  @media (hover:hover){
+    .col-index a:hover{color:var(--ink)}
+  }
+    .col-index a.active{color:var(--ink);border-left-color:var(--ink)}
   }
   
 </style>
@@ -300,8 +306,8 @@
 
   <div class="col-index">
     <nav aria-label="Indice progetti">
+      <h1>INDEX</h1><br>
       <ul id="index">
-        <h1>INDEX</h1><br>
         <li><a href="#progetto-1">P001 - SUNNEI</a></li>
         <li><a href="#progetto-2">P002</a></li>
         <li><a href="#progetto-3">P003</a></li>
