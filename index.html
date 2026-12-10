@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eeeeee">
 <title>ehteuan | portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -600,26 +599,6 @@ function goTop(){
 }
 goTop();
 window.addEventListener('pageshow', goTop);    // vale anche per il tasto Indietro
-
-
-
-
-// Colore della barra di stato (iPhone/Android) in sintonia con il tema
-function syncThemeColor(){
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const color = dark ? '#000000' : '#eeeeee';
-
-  // Safari aggiorna in modo più affidabile se il tag viene ricreato
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());
-  const meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = color;
-  document.head.appendChild(meta);
-}
-
-syncThemeColor();
-new MutationObserver(syncThemeColor)
-  .observe(document.documentElement, { attributes:true, attributeFilter:['data-theme']
 
 </script>
 </body>
