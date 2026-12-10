@@ -37,7 +37,7 @@
   /* LAYOUT: 3 colonne */
   .layout{
     display:grid;
-    grid-template-columns:280px 200px 1fr;
+    grid-template-columns:300px 300px 1fr;
     height:100vh;
   }
   .col-info,.col-index{
@@ -53,7 +53,7 @@
   .col-works{
     overflow-y:auto;
     scroll-behavior:smooth;
-    padding:0 0 40px 24px;
+    padding:0 0 250px 24px;
   }
 
   .footer{
@@ -86,13 +86,11 @@
 
   .col-info h1{margin-bottom: 8px;}
   .col-info h2{margin:22px 0 8px}
-  .col-info p{margin-bottom:10px}
+  .col-info p{margin-bottom:10px; text-align: justify; hyphens: auto}
   .contacts li,.news li{list-style:none;margin-bottom:6px}
   .contacts a{text-decoration:underline;text-underline-offset:3px}
   .contacts a:hover{color:var(--ink)}
   .news time{display:block;color:var(--ink)}
-  #orologio {font-weight: 300;color: rgb(255, 0, 0);font-size: 12px;}
-
 
 
   /* COLONNA 2 */
@@ -126,7 +124,7 @@
   }
   
   .work h2{
-    margin-bottom:12px;
+    margin-bottom:13px;
   }
   .work .meta{
     margin-bottom:24px;
@@ -224,6 +222,9 @@
     cursor:default;
   }
 
+  #orologio {font-weight: 300;color: rgb(255, 0, 0);font-size: 12px;}
+
+
 
   /* MOBILE */
   @media (max-width:900px){
@@ -264,7 +265,7 @@
     <h1>STEFANO FOSCHINI VOLONTIERI</h1>
     <p>GRAPHIC DESIGNER <br> PHOTOGRAPHER <br> DIGITECH</p>
 
-    <p> is a portfolio archive, developing and all creations made by me, Stefano. 
+    <p>Portfolio archive, developing and all creations made by me, Stefano. 
       The displaying is an incubator of graphics, editorials and photos. 
       I believe in using transparency and co-creation to achieve a more sustainable landscape. Milan, Italy</p>
 
@@ -308,11 +309,11 @@
     <nav aria-label="Indice progetti">
       <h1>INDEX</h1><br>
       <ul id="index">
-        <li><a href="#progetto-1">P001 - SUNNEI</a></li>
-        <li><a href="#progetto-2">P002</a></li>
-        <li><a href="#progetto-3">P003</a></li>
-        <li><a href="#progetto-4">P004 - EXUVIA</a></li>
-        <li><a href="#progetto-5">P005</a></li>
+        <li><a href="#progetto-1">    2024 - SUNNEI SUPERSTRETCH CONTENT</a></li>
+        <li><a href="#progetto-2">    2023 - SUNNEI SS24 SHOW LINEUP</a></li>
+        <li><a href="#progetto-3">    2023 - SUNNEI SS24 SHOW STILL LIFE</a></li>
+        <li><a href="#progetto-5">    2023 - LAMENTELE LAYOUT</a></li>
+        <li><a href="#progetto-4">    2019 - EXUVIA MINIBOOK</a></li>
       </ul>
     </nav>
   </div>
@@ -327,8 +328,8 @@
 
     <section class="work" id="progetto-1">
       <div class="work-head">
-        <h2>P001 - SUPERSTRETCH CONTENT</h2>
-        <p class="meta">2024 - SUNNEI, PHOTOGRAPHER and DIGITECH</p>
+        <h2>2024 - SUNNEI SUPERSTRETCH CONTENT</h2>
+        <p class="meta">PHOTO and DIGITECH</p>
       </div>
       <div class="gallery">
         <div class="gallery-track">
@@ -338,17 +339,17 @@
          <img src="img/SUPERSTRETCH/SS_04.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
         </div>
       </div>
     </section>
 
     <section class="work" id="progetto-2">
       <div class="work-head">
-        <h2>P002 - LINEUP SS24 SHOW</h2>
-        <p class="meta">2023 - SUNNEI, PHOTOGRAPHER and DIGITECH</p>
+        <h2>2023 - SUNNEI SS24 SHOW LINEUP</h2>
+        <p class="meta">PHOTO and DIGITECH</p>
       </div>
       <div class="gallery">
         <div class="gallery-track">
@@ -359,17 +360,17 @@
          <img src="img/SS24_LINEUP/LOOK_24.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
          <span class="gallery-count">1 / 5</span>
-         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
         </div>
       </div>
     </section>
 
     <section class="work" id="progetto-3">
       <div class="work-head">
-        <h2>P003 - STILL LIFE FOR SS24</h2>
-        <p class="meta">2023, SUNNEI, DIGITECH</p>
+        <h2>2023 - SUNNEI SS24 SHOW STILL LIFE</h2>
+        <p class="meta">PHOTO and DIGITECH</p>
       </div>
       <div class="gallery">
         <div class="gallery-track">
@@ -380,17 +381,35 @@
          <img src="img/SS24_STILL/05.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-5">
+      <div class="work-head">
+        <h2>2023 - LAMENTELE LAYOUT</h2>
+        <p class="meta">PERSONAL ILLUSTRATION</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/LAMENTELE/01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/LAMENTELE/02.jpg" alt="Descrizione" loading="lazy">
+        </div>
+        <div class="gallery-controls">
+         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <span class="gallery-count">1 / 2</span>
+         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
         </div>
       </div>
     </section>
 
     <section class="work" id="progetto-4">
       <div class="work-head">
-        <h2>P004 - EXUVIA</h2>
-        <p class="meta">2019, PERSONAL RESEARCH - ILLUSTRATION</p>
+        <h2>2019 - EXUVIA MINIBOOK</h2>
+        <p class="meta">PERSONAL RESEARCH - ILLUSTRATION</p>
       </div>
       <div class="gallery">
         <div class="gallery-track">
@@ -401,27 +420,9 @@
          <img src="img/EXUVIA/04.png" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="work" id="progetto-5">
-      <div class="work-head">
-        <h2>P005 - LAMENTELE</h2>
-        <p class="meta">2023, PERSONAL GAME - ILLUSTRATION</p>
-      </div>
-      <div class="gallery">
-        <div class="gallery-track">
-         <img src="img/LAMENTELE/01.jpg" alt="Descrizione" loading="lazy">
-         <img src="img/LAMENTELE/02.jpg" alt="Descrizione" loading="lazy">
-        </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente">Prec</button>
-         <span class="gallery-count">1 / 2</span>
-         <button type="button" class="next" aria-label="Immagine successiva">Succ</button>
+         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
         </div>
       </div>
     </section>
