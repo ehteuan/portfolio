@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeeee">
 <title>ehteuan | portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,9 +340,9 @@
          <img src="img/SUPERSTRETCH/SS_04.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -360,9 +361,9 @@
          <img src="img/SS24_LINEUP/LOOK_24.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
          <span class="gallery-count">1 / 5</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -381,9 +382,9 @@
          <img src="img/SS24_STILL/05.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -399,9 +400,9 @@
          <img src="img/LAMENTELE/02.jpg" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
          <span class="gallery-count">1 / 2</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -420,9 +421,9 @@
          <img src="img/EXUVIA/04.png" alt="Descrizione" loading="lazy">
         </div>
         <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> prec </button>
+         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
          <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> > </button>
+         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -552,8 +553,11 @@ function aggiornaOrologio() {
       document.getElementById('orologio').textContent = ora;
     }
 
-    aggiornaOrologio();
-    setInterval(aggiornaOrologio, 1000);
+aggiornaOrologio();
+setInterval(aggiornaOrologio, 1000);
+
+
+
 
 
 // Lightbox
@@ -596,6 +600,26 @@ function goTop(){
 }
 goTop();
 window.addEventListener('pageshow', goTop);    // vale anche per il tasto Indietro
+
+
+
+
+// Colore della barra di stato (iPhone/Android) in sintonia con il tema
+function syncThemeColor(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const color = dark ? '#000000' : '#eeeeee';
+
+  // Safari aggiorna in modo più affidabile se il tag viene ricreato
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = color;
+  document.head.appendChild(meta);
+}
+
+syncThemeColor();
+new MutationObserver(syncThemeColor)
+  .observe(document.documentElement, { attributes:true, attributeFilter:['data-theme']
 
 </script>
 </body>
