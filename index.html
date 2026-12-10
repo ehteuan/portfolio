@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeeeee">
 <title>ehteuan | portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +29,7 @@
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; background:var(--bg)}
   body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;font-size:11px;line-height:1.2}
   a{color:inherit}
   h1,h2{font-size:12px;font-weight:400;color:var(--ink);}
@@ -265,7 +266,7 @@
     <h1>STEFANO FOSCHINI VOLONTIERI</h1>
     <p>GRAPHIC DESIGNER <br> PHOTOGRAPHER <br> DIGITECH</p>
 
-    <p>Portfolio archive, developing and all creations made by me, Stefano. 
+    <p>TEST_Portfolio archive, developing and all creations made by me, Stefano. 
       The displaying is an incubator of graphics, editorials and photos. 
       I believe in using transparency and co-creation to achieve a more sustainable landscape. Milan, Italy</p>
 
@@ -599,6 +600,26 @@ function goTop(){
 }
 goTop();
 window.addEventListener('pageshow', goTop);    // vale anche per il tasto Indietro
+
+
+
+
+// Colore della barra di stato (iPhone/Android) in sintonia con il tema
+function syncThemeColor(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const color = dark ? '#000000' : '#eeeeee';
+
+  // Safari aggiorna in modo più affidabile se il tag viene ricreato
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = color;
+  document.head.appendChild(meta);
+}
+
+syncThemeColor();
+new MutationObserver(syncThemeColor)
+  .observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
 
 </script>
 </body>
