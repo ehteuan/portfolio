@@ -42,7 +42,7 @@
     height:100vh;
   }
   .col-info,.col-index{
-    padding: 24px;px 24px;
+    padding: 24px;
     overflow-y:auto;
     border-right:1px /*solid var(--line)*/;
   }
@@ -54,7 +54,8 @@
   .col-works{
     overflow-y:auto;
     scroll-behavior:smooth;
-    padding:0 0 250px 24px;
+    padding:0 0 24px 24px;
+    margin-bottom: 226px;
   }
 
   .footer{
@@ -231,8 +232,9 @@
   @media (max-width:900px){
     .layout{display:block;height:auto}
     .col-index nav{position:static}
+    .col-index a{padding: 6px 0 6px 0px}
     .col-index a.active{color:var(--text);border-left-color:transparent;}
-    .col-works{overflow:visible;padding:0 0px 60px; margin-top: 12px;}
+    .col-works{overflow:visible;padding:0 0px 24px; margin-top: 16px; margin-bottom: 226px;}
     .gallery-track img{height: 550px}
     .gallery-controls{padding:0 24px;   /* Prec / contatore / Succ restano allineati ai testi */}
     .work-head{padding: 16px 16px; position: unset;}
