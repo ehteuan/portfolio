@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,31 +8,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
-<link rel="icon" type="image/x-icon" href="img/logo_footer.svg">
+<link rel="icon" type="image/x-icon" href="img/assets/logo_footer.svg">
 <style>
   :root{
     --bg:#eeeeee;
     --ink:#000000;      /* titoli */
     --text:#777777;     /* testo */
-    --line:#d2d2d2;
-    --ph:#eeeeee;       /* riquadri immagine */
-    --accent:#000000;
+    --ph:#eeeeee;       /* sfondo delle immagini mentre si caricano */
     --font:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
   }
   :root[data-theme="dark"]{
     --bg:#000000;
     --ink:#ffffff;
     --text:#888888;
-    --line:#2a2a2a;
     --ph:#000000;
-    --accent:#ffffff;
   }
 
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth; background:var(--bg)}
+  *{box-sizing:border-box;margin:0;padding:0;cursor:crosshair !important}
+  html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;font-size:11px;line-height:1.2}
   a{color:inherit}
-  h1,h2{font-size:12px;font-weight:400;color:var(--ink);}
+  h1,h2{font-size:12px;font-weight:400;color:var(--ink)}
   :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
   /* LAYOUT: 3 colonne */
@@ -41,119 +37,45 @@
     grid-template-columns:300px 300px 1fr;
     height:100vh;
   }
-  .col-info,.col-index{
-    padding: 24px;
-    overflow-y:auto;
-    border-right:1px /*solid var(--line)*/;
-  }
-  .col-info{
-    display:flex;
-    flex-direction:column;
-  }
-
-  .col-works{
-    overflow-y:auto;
-    scroll-behavior:smooth;
-    padding:0 0 24px 24px;
-    margin-bottom: 216px;
-  }
-
-  .footer{
-    margin-top:auto;
-    padding-top:48px;
-    color: #777777;
-  }
-  .footer p{margin-bottom:4px}
-  .footer a{color:var(--ink);   /* nero nel tema chiaro, bianco nel tema scuro */}
-  .footer a:hover{color:var(--ink);}
-
-  .theme-toggle{
-    background:none;
-    border:none;
-    padding:0;
-    margin-top:16px;
-    cursor:pointer;
-    display:block;
-  }
-  .theme-toggle img{
-    height:auto;
-    display:block;
-  }
-
-  /* se l'icona è nera, nel tema scuro diventa bianca */
-  :root[data-theme="dark"] .theme-toggle img{filter:invert(1)}
+  .col-info,.col-index{padding:24px;overflow-y:auto}
+  .col-info{display:flex;flex-direction:column}
+  .col-works{overflow-y:auto;scroll-behavior:smooth;padding:0 0 24px 24px}
 
 
   /* COLONNA 1 */
-
-  .col-info h1{margin-bottom: 8px;}
+  .col-info h1{margin-bottom:8px}
   .col-info h2{margin:22px 0 8px}
-  .col-info p{margin-bottom:10px; text-align: justify; hyphens: auto}
-  .contacts li,.news li{list-style:none;margin-bottom:6px}
-  .contacts a{text-decoration:underline;text-underline-offset:3px}
-  .contacts a:hover{color:var(--ink)}
-  .news time{display:block;color:var(--ink)}
+  .col-info p{margin-bottom:18px;text-align:justify;hyphens:auto;line-height:16px}
+  .contacts li{list-style:none;margin-bottom:6px}
+  .contacts a{text-decoration:underline;text-underline-offset:2px}
+
+  .footer{margin-top:auto;padding-top:48px;}
+  .theme-toggle{background:none;border:none;padding:0;margin-top:16px;display:block}
+  .theme-toggle img{height:auto;display:block}
+  :root[data-theme="dark"] .theme-toggle img{filter:invert(1)}   /* l'icona diventa bianca nel tema scuro */
+  #orologio{color:rgb(255,0,0);font-size:12px}
 
 
   /* COLONNA 2 */
-
   .col-index nav{position:sticky;top:0}
-  .col-index ul{list-style:none}
-  .col-index a{display:block;padding:6px 0 6px 12px;text-decoration:none;color:var(--text);border-left:1px solid transparent;transition:color .15s,border-color .15s;}
-  .col-index a:hover,.col-index a.active{color:var(--ink)}
-  .col-index a.active{border-left-color:var(--ink)}
-  .col-index ul{margin-top:-6px}
+  .col-index ul{list-style:none;margin-top:-6px}
+  .col-index a{display:block;padding:2px 0;text-decoration:none;color:var(--text)}
+  .col-index a.active{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 
 
   /* COLONNA 3 */
-
-  .work{
-    padding:0 0 48px;
-    border-bottom:1px /*solid var(--line);min-height:70vh*/
-  }
   .work-head{
     position:sticky;
     top:0;
     z-index:10;
     background:var(--bg);   /* copre le foto che scorrono sotto */
-    padding:24px 0 14px;
+    padding:24px 0 8px;
   }
-  .work-head p:last-child{
-    margin-bottom:0;
-  }
-  .work:last-child{
-    border-bottom:none
-  }
-  
-  .work h2{
-    margin-bottom:13px;
-  }
-  .work .meta{
-    margin-bottom:24px;
-  }
-  .work .cover{
-    aspect-ratio:16/10;width:100%;
-    background:var(--ph);
-    display:grid;place-items:center;
-    margin-bottom:20px;overflow:hidden;
-  }
-  .work .cover img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block
-  }
-  .work p{
-    max-width:70ch;
-    margin-bottom:12px
-  }
-  .gallery{
-    margin-top: 0px;
-    margin-bottom:12px
-  }
+  .work-head h2{margin-bottom:8px}
+
+  .gallery{margin-bottom:12px}
 
   .gallery-track{
-    position:relative;
     display:flex;
     gap:3px;
     overflow-x:auto;
@@ -162,36 +84,16 @@
     scrollbar-width:none;
   }
   .gallery-track::-webkit-scrollbar{display:none}
-
+  
   .gallery-track img{
-   flex:0 0 auto;
-   height:660px;          /* altezza comune a tutte le immagini */
-   width:auto;
-   background:var(--ph);
-   scroll-snap-align:start;
-   display:block;
-   cursor: zoom-in;
+    flex:0 0 auto;
+    height:min(760px, 80vh);          /* altezza comune a tutte le immagini */
+    width:auto;
+    background:var(--ph);
+    scroll-snap-align:start;
+    display:block;
   }
-  .gallery-controls{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    margin-top:8px;
-    color:var(--ink);
-  }
-  .gallery-controls button{
-    font:inherit;
-    color:inherit;
-    background:none;
-    border:none;
-    cursor:pointer;
-    padding:4px 0;
-  }
-  .gallery-controls button:hover{
-    text-decoration:underline;
-    text-underline-offset:3px
-  }
-  .gallery-count{color:var(--text)}
+
 
   /* LIGHTBOX */
   .lightbox{
@@ -208,48 +110,34 @@
     opacity:0;
     visibility:hidden;
     transition:opacity .2s, visibility .2s;
-    cursor:zoom-out;
+    overscroll-behavior:contain;
+    touch-action:none;      /* lo swipe è gestito dallo script */
   }
+  .lightbox.open{opacity:1;visibility:visible}
+  .lightbox img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 
-  .lightbox.open{
-    opacity:1;
-    visibility:visible;
+
+  /* HOVER: solo dove c'è un mouse, così su telefono non resta "bloccato" dopo il tocco */
+  @media (hover:hover){
+    .col-index a:hover,.contacts a:hover{color:var(--ink)}
   }
-  .lightbox img{
-    max-width:100%;
-    max-height:100%;
-    width:auto;
-    height:auto;
-    display:block;
-    cursor:default;
-  }
-
-  #orologio {font-weight: 300;color: rgb(255, 0, 0);font-size: 12px;}
-
-
 
   /* MOBILE */
   @media (max-width:900px){
     .layout{display:block;height:auto}
+    .col-info,.col-index{padding:16px}
     .col-index nav{position:static}
-    .col-index a{padding: 6px 0 6px 0px}
-    .col-index a.active{color:var(--text);border-left-color:transparent;}
-    .col-works{overflow:visible;padding:0 0px 24px; margin-top: 16px; margin-bottom: 220px;}
-    .gallery-track img{height: 550px}
-    .gallery-controls{padding:0 24px;   /* Prec / contatore / Succ restano allineati ai testi */}
-    .work-head{padding: 16px 16px; position: unset;}
-    .col-info, .col-index {padding: 16px;}
-    .footer{padding-top: 30px; padding-bottom: 30px;}
+    .col-index a{padding:6px 0}
+    .col-index a.active{color:var(--text);text-decoration:none}
+    .col-works{overflow:visible;padding:0 0 24px;margin-top:16px}
+    .work-head{position:static;padding:16px}
+    .gallery-track img{height:550px}
+    .footer{padding:30px 0}
   }
-  @media (prefers-reduced-motion:reduce){
-    html,.col-works{scroll-behavior:auto}
 
-  @media (hover:hover){
-    .col-index a:hover{color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){
+    html,.col-works,.gallery-track{scroll-behavior:auto}
   }
-    .col-index a.active{color:var(--ink);border-left-color:var(--ink)}
-  }
-  
 </style>
 
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
@@ -278,16 +166,9 @@
       <li><a href="https://instagram.com/ehteuan" target="_blank" rel="noopener">@ehteuan</a></li>
     </ul>
 
-    <!-- <h2>NEWS</h2>
-    <ul class="news">
-      <li><time datetime="2026-11-20">20 novembre 2026</time>Mostra collettiva a Milano.</li>
-      <li><time datetime="2026-10-05">5 ottobre 2026</time>Nuovo progetto online.</li>
-      <li><time datetime="2026-09-12">12 settembre 2026</time>Intervista su una rivista di settore.</li>
-    </ul> -->
-
     <footer class="footer">
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">
-        <img src="img/logo_footer.svg" width="20%">
+        <img src="img/assets/logo_footer.svg" width="20%">
       </button>
       <br>
       <div id="orologio">--:--:--</div>
@@ -312,10 +193,12 @@
     <nav aria-label="Indice progetti">
       <h1>INDEX</h1><br>
       <ul id="index">
+        <li><a href="#progetto-0">    2024 - KALEIDOSCOPE K</a></li>
         <li><a href="#progetto-1">    2024 - SUNNEI SUPERSTRETCH CONTENT</a></li>
         <li><a href="#progetto-2">    2023 - SUNNEI SS24 SHOW LINEUP</a></li>
         <li><a href="#progetto-3">    2023 - SUNNEI SS24 SHOW STILL LIFE</a></li>
         <li><a href="#progetto-5">    2023 - LAMENTELE LAYOUT</a></li>
+        <li><a href="#progetto-6">    2022 - FANTASMAGORIA DOSSIER ASTREA</a></li>
         <li><a href="#progetto-4">    2019 - EXUVIA MINIBOOK</a></li>
       </ul>
     </nav>
@@ -329,6 +212,24 @@
 
   <main class="col-works" id="works">
 
+    <section class="work" id="progetto-0">
+      <div class="work-head">
+        <h2>2024 - KALEIDOSCOPE K</h2>
+        <p class="meta">PHOTO and DIGITECH</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/KALEIDOSCOPE/00.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/02.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/03.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/04.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/05.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/KALEIDOSCOPE/06.jpg" alt="Descrizione" loading="lazy">
+        </div>
+      </div>
+    </section>
+    
     <section class="work" id="progetto-1">
       <div class="work-head">
         <h2>2024 - SUNNEI SUPERSTRETCH CONTENT</h2>
@@ -340,11 +241,6 @@
          <img src="img/SUPERSTRETCH/SS_02.jpg" alt="Descrizione" loading="lazy">
          <img src="img/SUPERSTRETCH/SS_03.jpg" alt="Descrizione" loading="lazy">
          <img src="img/SUPERSTRETCH/SS_04.jpg" alt="Descrizione" loading="lazy">
-        </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
-         <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
         </div>
       </div>
     </section>
@@ -362,11 +258,6 @@
          <img src="img/SS24_LINEUP/LOOK_16.jpg" alt="Descrizione" loading="lazy">
          <img src="img/SS24_LINEUP/LOOK_24.jpg" alt="Descrizione" loading="lazy">
         </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
-         <span class="gallery-count">1 / 5</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
-        </div>
       </div>
     </section>
 
@@ -383,11 +274,6 @@
          <img src="img/SS24_STILL/04.jpg" alt="Descrizione" loading="lazy">
          <img src="img/SS24_STILL/05.jpg" alt="Descrizione" loading="lazy">
         </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
-         <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
-        </div>
       </div>
     </section>
 
@@ -401,10 +287,24 @@
          <img src="img/LAMENTELE/01.jpg" alt="Descrizione" loading="lazy">
          <img src="img/LAMENTELE/02.jpg" alt="Descrizione" loading="lazy">
         </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
-         <span class="gallery-count">1 / 2</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
+      </div>
+    </section>
+
+    <section class="work" id="progetto-6">
+      <div class="work-head">
+        <h2>2022 - FANTASMAGORIA DOSSIER ASTREA</h2>
+        <p class="meta">GRAPHIC DESIGN and ILLUSTRATION</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track">
+         <img src="img/DOSSIERASTREA/00.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/01.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/02.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/03.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/04.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/05.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/06.jpg" alt="Descrizione" loading="lazy">
+         <img src="img/DOSSIERASTREA/07.jpg" alt="Descrizione" loading="lazy">
         </div>
       </div>
     </section>
@@ -422,11 +322,6 @@
          <img src="img/EXUVIA/03.png" alt="Descrizione" loading="lazy">
          <img src="img/EXUVIA/04.png" alt="Descrizione" loading="lazy">
         </div>
-        <div class="gallery-controls">
-         <button type="button" class="prev" aria-label="Immagine precedente"> PREV </button>
-         <span class="gallery-count">1 / 4</span>
-         <button type="button" class="next" aria-label="Immagine successiva"> NEXT </button>
-        </div>
       </div>
     </section>
 
@@ -442,186 +337,209 @@
 <!-- SCRIPT --------------------------------------------------------------------------------------------------------------------------------->
 
 <script>
-  // Evidenzia nell'indice la sezione visibile mentre scrolli
-  const works = document.getElementById('works');
-  const links = [...document.querySelectorAll('#index a')];
-  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
 
-  function setActive(id){
-    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
-  }
+const root  = document.documentElement;
+const works = document.getElementById('works');
 
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-  }, { root: window.innerWidth > 900 ? works : null, rootMargin: '-30% 0px -60% 0px' });
+// -------------------------------------------------------------------------------------------------- INDEX
 
-  sections.forEach(s => io.observe(s));
-  setActive(sections[0].id);
+// Evidenzia nell'indice la sezione visibile mentre scrolli
+const links    = [...document.querySelectorAll('#index a')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href')));
 
-// Click sull'indice: scrolla solo la colonna 3 (desktop)
-  links.forEach((a, i) => a.addEventListener('click', e => {
-    if (window.innerWidth > 900){
-      e.preventDefault();
-      works.scrollTo({ top: sections[i].offsetTop, behavior: 'smooth' });
-      history.replaceState(null, '', a.getAttribute('href'));
-    }
-  }));
-
-  // Gallery a scorrimento orizzontale
-document.querySelectorAll('.gallery').forEach(g => {
-  const track = g.querySelector('.gallery-track');
-  const count = g.querySelector('.gallery-count');
-  const imgs = [...track.children];
-  const n = imgs.length;
-
-  const index = () => {
-    let best = 0, min = Infinity;
-    imgs.forEach((img, i) => {
-      const d = Math.abs(img.offsetLeft - track.scrollLeft);
-      if (d < min){ min = d; best = i; }
-    });
-    return best;
-  };
-  const goTo = i => track.scrollTo({ left: imgs[i].offsetLeft, behavior: 'smooth' });
-  const update = () => { count.textContent = (index() + 1) + ' / ' + n; };
-
-  g.querySelector('.next').addEventListener('click', () => {
-    const i = index() + 1;
-    goTo(i >= n ? 0 : i);
-  });
-  g.querySelector('.prev').addEventListener('click', () => {
-    const i = index() - 1;
-    goTo(i < 0 ? n - 1 : i);
-  });
-
-  track.addEventListener('scroll', update, { passive: true });
-  update();
-});
-
-/// Ogni gallery riparte dalla prima foto
-function resetGalleries(){
-  document.querySelectorAll('.gallery-track').forEach(t => {
-    t.style.scrollBehavior = 'auto';
-    t.style.scrollSnapType = 'none';
-    t.scrollLeft = 0;
-    requestAnimationFrame(() => {
-      t.style.scrollSnapType = '';
-      t.style.scrollBehavior = '';
-    });
-  });
+function setActive(id){
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
 }
 
-resetGalleries();
-[100, 300, 800, 1500].forEach(ms => setTimeout(resetGalleries, ms));
-window.addEventListener('load', resetGalleries);
-window.addEventListener('pageshow', resetGalleries);
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+}, { root: window.innerWidth > 900 ? works : null, rootMargin: '-30% 0px -60% 0px' });
 
-// e anche ogni volta che si carica una foto, solo finché non tocchi la gallery
-document.querySelectorAll('.gallery-track').forEach(t => {
+sections.forEach(s => io.observe(s));
+setActive(sections[0].id);
+
+// Click sull'indice: su desktop scrolla solo la colonna 3
+links.forEach((a, i) => a.addEventListener('click', e => {
+  if (window.innerWidth > 900){
+    e.preventDefault();
+    works.scrollTo({ top: sections[i].offsetTop, behavior: 'smooth' });
+  }
+}));
+
+
+// -------------------------------------------------------------------------------------------------- GALLERY
+
+document.querySelectorAll('.gallery-track').forEach(track => {
+  const imgs = [...track.querySelectorAll('img')];
+  const last = imgs[imgs.length - 1];
   let touched = false;
+
+  // dopo il primo gesto dell'utente smetto di riportare la gallery all'inizio
   ['touchstart','wheel','pointerdown'].forEach(ev =>
-    t.addEventListener(ev, () => { touched = true; }, { once:true, passive:true }));
-  t.querySelectorAll('img').forEach(img =>
-    img.addEventListener('load', () => {
-      if (touched) return;
-      t.style.scrollSnapType = 'none';
-      t.scrollLeft = 0;
-      requestAnimationFrame(() => { t.style.scrollSnapType = ''; });
-    }));
+    track.addEventListener(ev, () => { touched = true; }, { once:true, passive:true }));
+
+  // ogni gallery riparte dalla prima foto
+  const reset = () => {
+    if (touched) return;
+    track.style.scrollSnapType = 'none';
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = 0;
+    requestAnimationFrame(() => {
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = '';
+    });
+  };
+
+  // l'ultima foto può ancorarsi a sinistra come le altre
+  const fix = () => {
+    track.style.paddingRight = Math.max(0, track.clientWidth - last.offsetWidth) + 'px';
+  };
+
+  const layout = () => { fix(); reset(); };
+
+  imgs.forEach(img => img.addEventListener('load', layout));   // le larghezze cambiano man mano che le foto si caricano
+  window.addEventListener('resize', fix);
+  window.addEventListener('load', reset);
+  window.addEventListener('pageshow', reset);
+  [100, 300, 800, 1500].forEach(ms => setTimeout(reset, ms));
+  layout();
 });
 
-// Tema negativo
-const root = document.documentElement;
 
-try{
-  if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme','dark');
-}catch(e){}
+// -------------------------------------------------------------------------------------------------- LIGHTBOX
 
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  const dark = root.getAttribute('data-theme') === 'dark';
-  if (dark) root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme','dark');
-  try{ localStorage.setItem('theme', dark ? 'light' : 'dark'); }catch(e){}
-});
-
-
-// Orologio
-function aggiornaOrologio() {
-      const ora = new Date().toLocaleTimeString('it-IT', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-      document.getElementById('orologio').textContent = ora;
-    }
-
-aggiornaOrologio();
-setInterval(aggiornaOrologio, 1000);
-
-
-
-
-
-// Lightbox
-const lightbox = document.getElementById('lightbox');
+const lightbox    = document.getElementById('lightbox');
 const lightboxImg = lightbox.querySelector('img');
+let lbImgs  = [];
+let lbIndex = 0;
 
-document.querySelectorAll('.gallery-track img').forEach(img => {
-  img.addEventListener('click', () => {
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-  });
-});
+function lbShow(i){
+  lbIndex = (i + lbImgs.length) % lbImgs.length;   // dall'ultima torna alla prima
+  const img = lbImgs[lbIndex];
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt;
+}
+
+function openLightbox(img){
+  lbImgs = [...img.closest('.gallery-track').querySelectorAll('img')];
+  lbShow(lbImgs.indexOf(img));
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
 
 function closeLightbox(){
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
 }
 
-// clic fuori dalla foto: chiude (il clic sulla foto non fa nulla)
+document.querySelectorAll('.gallery-track img').forEach(img => {
+  img.addEventListener('click', () => openLightbox(img));
+});
+
+// clic sulla foto: passa alla successiva; clic fuori dalla foto: chiude
 lightbox.addEventListener('click', e => {
-  if (e.target !== lightboxImg) closeLightbox();
+  if (e.target === lightboxImg) lbShow(lbIndex + 1);
+  else closeLightbox();
 });
 
-// il tasto Esc chiude
+// tastiera: Esc chiude, frecce scorrono
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLightbox();
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape')     closeLightbox();
+  if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+  if (e.key === 'ArrowLeft')  lbShow(lbIndex - 1);
 });
 
-// Al ricaricamento riparte il sito sempre dall'inizio
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// trackpad (swipe orizzontale) e rotellina del mouse
+let wheelLocked = false, wheelAcc = 0, wheelLastTime = 0, wheelLastAbs = 0, wheelChangeTime = 0;
 
-// Toglie l'eventuale #progetto-X dall'indirizzo web
+lightbox.addEventListener('wheel', e => {
+  e.preventDefault();   // la pagina dietro non scorre
+
+  // asse dominante: orizzontale per il trackpad, verticale per la rotellina
+  const d   = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  const abs = Math.abs(d);
+  const now = performance.now();
+
+  const gap    = now - wheelLastTime;                       // tempo dall'evento precedente
+  const rising = abs > wheelLastAbs * 1.4 && abs >= 10;     // la velocità risale: è partito un nuovo swipe
+  wheelLastTime = now;
+  wheelLastAbs  = abs;
+
+  if (gap > 80){                                            // pausa: il gesto è finito
+    wheelLocked = false;
+    wheelAcc = 0;
+  } else if (wheelLocked && rising && now - wheelChangeTime > 150){
+    wheelLocked = false;                                    // nuovo swipe durante l'inerzia del precedente
+    wheelAcc = 0;
+  }
+
+  if (wheelLocked) return;
+
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40){                             // numero più alto = gesto più deciso
+    lbShow(lbIndex + (wheelAcc > 0 ? 1 : -1));
+    wheelLocked = true;
+    wheelAcc = 0;
+    wheelChangeTime = now;
+  }
+}, { passive:false });
+
+// swipe su telefono e tablet
+let startX = null;
+lightbox.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive:true });
+lightbox.addEventListener('touchend', e => {
+  if (startX === null) return;
+  const dx = e.changedTouches[0].clientX - startX;
+  startX = null;
+  if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
+}, { passive:true });
+
+
+// -------------------------------------------------------------------------------------------------- TEMA NEGATIVO
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const dark = root.getAttribute('data-theme') === 'dark';
+  if (dark) root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', 'dark');
+  try{ localStorage.setItem('theme', dark ? 'light' : 'dark'); }catch(e){}
+});
+
+// Colore della barra di stato (iPhone/Android) in sintonia con il tema
+function syncThemeColor(){
+  const dark = root.getAttribute('data-theme') === 'dark';
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());   // Safari aggiorna meglio se il tag viene ricreato
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = dark ? '#000000' : '#eeeeee';
+  document.head.appendChild(meta);
+}
+syncThemeColor();
+new MutationObserver(syncThemeColor).observe(root, { attributes:true, attributeFilter:['data-theme'] });
+
+
+// -------------------------------------------------------------------------------------------------- OROLOGIO
+
+function aggiornaOrologio(){
+  document.getElementById('orologio').textContent =
+    new Date().toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+aggiornaOrologio();
+setInterval(aggiornaOrologio, 1000);
+
+
+// -------------------------------------------------------------------------------------------------- RICARICAMENTO
+
+// Al ricaricamento il sito riparte sempre dall'inizio
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 
 function goTop(){
   window.scrollTo({ top: 0, behavior: 'instant' });
-  works.scrollTop = 0;                         // colonna 3 su desktop
+  works.scrollTop = 0;   // colonna 3 su desktop
 }
 goTop();
-window.addEventListener('pageshow', goTop);    // vale anche per il tasto Indietro
-
-
-
-
-// Colore della barra di stato (iPhone/Android) in sintonia con il tema
-function syncThemeColor(){
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const color = dark ? '#000000' : '#eeeeee';
-
-  // Safari aggiorna in modo più affidabile se il tag viene ricreato
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.remove());
-  const meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = color;
-  document.head.appendChild(meta);
-}
-
-syncThemeColor();
-new MutationObserver(syncThemeColor)
-  .observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+window.addEventListener('pageshow', goTop);   // vale anche per il tasto Indietro
 
 </script>
 </body>
